@@ -1,0 +1,247 @@
+{
+  "$defs": {
+    "ReplayFrame": {
+      "additionalProperties": true,
+      "properties": {
+        "t_s": {
+          "title": "T S",
+          "type": "number"
+        },
+        "phase": {
+          "enum": [
+            "approach",
+            "contact",
+            "post_contact"
+          ],
+          "title": "Phase",
+          "type": "string"
+        },
+        "vehicles": {
+          "additionalProperties": {
+            "$ref": "#/$defs/VehicleFrame"
+          },
+          "title": "Vehicles",
+          "type": "object"
+        }
+      },
+      "required": [
+        "t_s",
+        "phase",
+        "vehicles"
+      ],
+      "title": "ReplayFrame",
+      "type": "object"
+    },
+    "VehicleComparison": {
+      "additionalProperties": true,
+      "properties": {
+        "reference_rest_center_xy_m": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Rest Center Xy M"
+        },
+        "simulated_rest_center_xy_m": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "number"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Simulated Rest Center Xy M"
+        },
+        "rest_error_m": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rest Error M"
+        },
+        "observed_contact_part": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Observed Contact Part"
+        },
+        "simulated_contact_part": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Simulated Contact Part"
+        },
+        "contact_part_status": {
+          "enum": [
+            "一致",
+            "冲突",
+            "材料不足"
+          ],
+          "title": "Contact Part Status",
+          "type": "string"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "contact_part_status"
+      ],
+      "title": "VehicleComparison",
+      "type": "object"
+    },
+    "VehicleFrame": {
+      "additionalProperties": true,
+      "properties": {
+        "x_m": {
+          "title": "X M",
+          "type": "number"
+        },
+        "y_m": {
+          "title": "Y M",
+          "type": "number"
+        },
+        "heading_deg": {
+          "title": "Heading Deg",
+          "type": "number"
+        },
+        "speed_mps": {
+          "title": "Speed Mps",
+          "type": "number"
+        },
+        "brake_decel_mps2": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Brake Decel Mps2",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x_m",
+        "y_m",
+        "heading_deg",
+        "speed_mps"
+      ],
+      "title": "VehicleFrame",
+      "type": "object"
+    }
+  },
+  "additionalProperties": true,
+  "properties": {
+    "case_id": {
+      "title": "Case Id",
+      "type": "string"
+    },
+    "candidate_id": {
+      "title": "Candidate Id",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "ready",
+        "insufficient_data",
+        "geometry_conflict",
+        "unsupported_scenario"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "frames": {
+      "items": {
+        "$ref": "#/$defs/ReplayFrame"
+      },
+      "title": "Frames",
+      "type": "array"
+    },
+    "comparison": {
+      "additionalProperties": {
+        "$ref": "#/$defs/VehicleComparison"
+      },
+      "title": "Comparison",
+      "type": "object"
+    },
+    "end_reason": {
+      "anyOf": [
+        {
+          "enum": [
+            "stopped",
+            "time_limit"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "End Reason"
+    },
+    "missing_fields": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Fields",
+      "type": "array"
+    },
+    "conflicts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Conflicts",
+      "type": "array"
+    },
+    "message": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Message"
+    }
+  },
+  "required": [
+    "case_id",
+    "candidate_id",
+    "status"
+  ],
+  "title": "ReplayResponse",
+  "type": "object"
+}

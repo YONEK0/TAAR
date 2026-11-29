@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0",
+  "vehicle_specs": {
+    "A": {"length_m": 4.5, "width_m": 1.8, "mass_kg": 1500, "mass_kind": "assumed_operating", "source": "fixture_assumption"},
+    "B": {"length_m": 4.5, "width_m": 1.8, "mass_kg": 1400, "mass_kind": "assumed_operating", "source": "fixture_assumption"}
+  },
+  "observations": [
+    {"id":"O1","vehicle":"A","field":"rest_center_xy_m","value":[7.5,0],"source":"fixture_reference","evidence_ids":["E01"]},
+    {"id":"O2","vehicle":"B","field":"rest_center_xy_m","value":[13.5,0],"source":"fixture_reference","evidence_ids":["E01"]},
+    {"id":"O3","vehicle":"A","field":"damage_area","value":"front","source":"fixture_reference","evidence_ids":["E02"]},
+    {"id":"O4","vehicle":"B","field":"damage_area","value":"rear","source":"fixture_reference","evidence_ids":["E02"]}
+  ],
+  "candidates": [
+    {
+      "id":"H1","t_start_s":-2,"contact_xy_m":[0,0],"observation_ids":["O3","O4"],
+      "assumptions":["碰前直线匀速","速度为该候选的演示假设"],
+      "vehicles":{
+        "A":{"center_xy_m":[-2.25,0],"heading_deg":0,"course_deg":0,"speed_mps":12,"contact_part":"front"},
+        "B":{"center_xy_m":[2.25,0],"heading_deg":0,"course_deg":0,"speed_mps":6,"contact_part":"rear"}
+      }
+    },
+    {
+      "id":"H2","t_start_s":-2,"contact_xy_m":[0,0],"observation_ids":["O3","O4"],
+      "assumptions":["碰前直线匀速","另一组与同一接触部位相容的速度假设"],
+      "vehicles":{
+        "A":{"center_xy_m":[-2.25,0],"heading_deg":0,"course_deg":0,"speed_mps":10,"contact_part":"front"},
+        "B":{"center_xy_m":[2.25,0],"heading_deg":0,"course_deg":0,"speed_mps":5,"contact_part":"rear"}
+      }
+    }
+  ]
+}

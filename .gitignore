@@ -1,0 +1,12 @@
+.venv/
+.zcode/
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.tsbuildinfo
+data/cases/
+data/uploads/
+data/vlm-received.json
+.env
